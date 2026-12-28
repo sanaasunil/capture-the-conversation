@@ -1,41 +1,43 @@
 # Capture the Conversation
 
-**Challenge:** Week 1  
-**Team:** Sana Sunil · **City:** Kochi
+*A local AI-powered speech-to-text application.*
 
-A locally running speech-to-text application that records or imports audio and converts speech into editable, timestamped text using Faster-Whisper.
-
-[View source code](https://github.com/sanaasunil/capture-the-conversation) · [View releases and installer](https://github.com/sanaasunil/capture-the-conversation/releases)
+**Challenge:** Week 1 – Capture the Conversation  
+**Project:** Capture the Conversation  
+**Team:** Sana Sunil  
+**City:** Kochi
 
 ## The problem
 
 Transcribing conversations, lectures and meetings manually can be time-consuming. Cloud-based transcription services may also raise privacy concerns when recordings contain personal or confidential information.
 
-**Capture the Conversation** is a local speech-to-text application designed to make transcription more accessible. Users can record audio through their microphone or upload an existing audio file. The application processes the audio using Faster-Whisper and generates an editable transcript with sentence-level timestamps.
+**Capture the Conversation** is a locally running speech-to-text application that converts recorded speech into editable text using Faster-Whisper.
 
-The goal is to provide a practical transcription tool that can run on a personal Windows computer without relying on an external transcription API.
+Users can record audio directly through their microphone or upload an existing audio file. The application processes the audio locally and generates a transcript with sentence-level timestamps.
+
+The goal is to provide a practical transcription tool that runs on a personal Windows computer without relying on an external transcription API.
 
 ## Demo (video link + photos)
 
 **Application screenshots**
 
-Screenshots will be added to `media/screenshots/`:
+Screenshots will be added to the `media/screenshots/` directory:
 
 - Main application interface.
 - Microphone recording with participant consent confirmation.
 - Audio upload and playback.
 - Generated transcript with timestamps.
-- Transcript editing and export.
+- Transcript editing, copying and downloading.
 
 **Demonstration video:** To be added before submission.
 
-The demonstration will cover the complete workflow, from recording or uploading audio to generating and exporting a transcript.
+The demonstration will show the complete workflow, from recording or uploading audio to generating and exporting a transcript.
 
-Reviewer-only proof videos will be shared separately through the challenge submission channel and will not be uploaded to this public repository.
+*Reviewer-only proof videos will be shared separately through the challenge submission channel and will not be uploaded to this public repository.*
 
 ## How it works (diagram)
 
-The application uses a browser-based frontend connected to a locally running Python backend. Speech recognition runs locally using the bundled Whisper model.
+The application uses a browser-based frontend connected to a locally running Python backend. Speech recognition is performed locally using the bundled Whisper model.
 
 ```mermaid
 flowchart TD
@@ -60,7 +62,7 @@ flowchart TD
 3. The audio is transferred to the local Python application.
 4. Faster-Whisper processes the audio using the locally available Whisper model.
 5. The application generates recognised text with sentence-level timestamps.
-6. The transcript is displayed in the results panel, where it can be edited.
+6. The transcript appears in the results panel, where it can be edited.
 7. Users can copy or download the transcript.
 
 ## Bill of materials (part | qty | ₹ | link)
@@ -93,13 +95,13 @@ The development laptop was already available. This calculation excludes existing
 
 - Selected the English Whisper `base.en` model through Faster-Whisper.
 - Configured CPU inference with INT8 computation and two CPU threads.
-- Tested transcription using sample audio.
-- Bundled the local model for the Windows application build.
+- Tested the model using sample audio.
+- Copied the model into the application package for local inference.
 
 ### 3. User interface
 
 - Created the initial interface design using Google Stitch.
-- Integrated and adapted the exported design for Streamlit.
+- Integrated and adapted the design for Streamlit.
 - Used HTML for interface structure and CSS for styling.
 - Created a two-column workspace for audio input and transcript results.
 
@@ -125,11 +127,11 @@ The development laptop was already available. This calculation excludes existing
 - Used Inno Setup to create a Windows installer.
 - Included the local Whisper model in the packaged application.
 - Tested the installed application on the development Windows machine.
-- Verified audio upload, microphone recording, transcription and transcript management features.
+- Verified microphone recording, audio upload, transcription and transcript management.
 
 ## Code and files
 
-The project is organised as follows:
+The project source code and frontend assets are organised as follows:
 
 ```text
 Capture-the-Conversation/
@@ -140,6 +142,7 @@ Capture-the-Conversation/
 ├── .gitignore
 ├── launcher.py
 ├── installer.iss
+├── CaptureTheConversation.spec
 │
 ├── .streamlit/
 │   └── config.toml
@@ -154,7 +157,6 @@ Capture-the-Conversation/
 │           ├── styles.css
 │           └── recorder.js
 │
-├── models/                 # Local model files; excluded from Git
 └── media/
     └── screenshots/
 ```
@@ -171,43 +173,9 @@ Capture-the-Conversation/
 - **PyInstaller:** Application packaging.
 - **Inno Setup:** Windows installer creation.
 
-**Dependencies:** See `requirements.txt` for the pinned Python runtime packages.
+**Dependencies:** Refer to `requirements.txt` for pinned Python package versions.
 
 **Source code:** [GitHub repository](https://github.com/sanaasunil/capture-the-conversation).
-
-## Running from source
-
-The application is developed for Windows with Python 3.12.
-
-1. Clone the repository.
-2. Create and install the Python environment:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-3. Download and copy the Whisper model into `models/base.en`:
-
-```powershell
-.\.venv\Scripts\python.exe -c "from faster_whisper.utils import download_model; from pathlib import Path; import shutil; src=Path(download_model('base.en')); dst=Path('models/base.en'); shutil.copytree(src,dst,dirs_exist_ok=True); print(dst)"
-```
-
-4. Start the application:
-
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run .\v2\app.py
-```
-
-The application opens in a web browser and runs locally on the computer.
-
-## Installing the Windows application
-
-A Windows x64 installer is being prepared for publication in the repository's **Releases** section.
-
-The installer bundles the application, its Python dependencies and the Whisper model. The installed application starts a local Streamlit server and opens its interface in the browser.
-
-[Check the GitHub Releases page](https://github.com/sanaasunil/capture-the-conversation/releases).
 
 ## Proof it works (keep reviewer-only proof video out of this repo)
 
@@ -230,7 +198,7 @@ Reviewer-only proof videos will be kept separate and shared through the challeng
 
 **Privacy and consent:** Participants should be informed and provide consent before their conversations are recorded. Audio transcription is performed locally using the bundled model; the application does not rely on an external transcription API.
 
-## What I learned
+## What we learned
 
 During development, I worked through several technical challenges:
 
@@ -271,4 +239,6 @@ One of the main lessons was that building an AI-powered application involves muc
 
 ## Project status
 
-The core application has been implemented, packaged and tested on the development Windows machine. The source code is published in this repository. Final submission preparation includes publishing the installer as a GitHub Release and adding public screenshots and demonstration material.
+The core application has been implemented, packaged and tested on the development Windows machine. The source code is published in this repository.
+
+Final submission preparation includes publishing the Windows installer as a GitHub Release and adding public screenshots and demonstration material.s
