@@ -1,0 +1,138 @@
+<div class="stt-app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🎙</span>
+      <span class="brand-name">SPEECH TO TEXT</span>
+    </div>
+    <nav class="topnav" aria-label="Main navigation">
+      <span class="nav-item active">Workspace</span>
+      <span class="nav-item">History</span>
+      <span class="nav-item">Settings</span>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <div class="page-intro">
+      <h1>AUDIO TRANSCRIPTION</h1>
+      <p>Upload a recording or capture live voice input to generate an editable transcript.</p>
+    </div>
+
+    <div class="workspace-grid">
+      <!-- LEFT: AUDIO INPUT -->
+      <section class="yellow-panel input-panel" aria-labelledby="audio-input-heading">
+        <div class="panel-heading">
+          <h2 id="audio-input-heading">AUDIO INPUT</h2>
+          <span id="recording-status" class="status-pill">READY TO RECORD</span>
+        </div>
+
+        <div class="input-tabs" role="group" aria-label="Audio input mode">
+
+    <button
+        class="input-tab"
+        id="upload-tab"
+        type="button"
+    >
+        <span aria-hidden="true">⇧</span>
+        Upload Audio
+    </button>
+
+    <button
+        class="input-tab selected"
+        id="record-tab"
+        type="button"
+    >
+        <span aria-hidden="true">🎙</span>
+        Record Audio
+    </button>
+
+</div>
+
+<!-- Hidden file picker, opened by the Upload Audio button -->
+<input
+    type="file"
+    id="audio-file-input"
+    accept=".wav,.mp3,.m4a,.flac,.ogg,.webm,.mp4"
+    hidden
+/>
+          <button class="input-tab" id="upload-tab" type="button" disabled title="Upload support will be connected next">
+            <span aria-hidden="true">⇧</span> Upload Audio
+          </button>
+          <button class="input-tab selected" id="record-tab" type="button">
+            <span aria-hidden="true">🎙</span> Record Audio
+          </button>
+        </div>
+
+        <div class="recording-card">
+          <div class="ready-row">
+            <span class="ready-icon" aria-hidden="true">🎙</span>
+            <div>
+              <strong id="recording-label">Ready to record</strong>
+              <p>Allow microphone access when your browser asks.</p>
+            </div>
+          </div>
+
+          <div class="consent-box">
+            <div class="consent-heading">
+              <span aria-hidden="true">👥</span>
+              <strong>MEMBER CONSENT CHECK</strong>
+            </div>
+            <p>Has each member agreed to be recorded?</p>
+            <label class="consent-choice" for="consent-checkbox">
+              <input type="checkbox" id="consent-checkbox" />
+              <span>I confirm that all participants have been informed and have agreed to recording and transcription.</span>
+            </label>
+            <small>Recording starts only after you confirm.</small>
+          </div>
+
+          <div class="timer-block">
+            <span class="live-label"><span class="live-dot" id="recording-dot"></span> <span id="recording-live-label">READY</span></span>
+            <div id="recording-timer" class="timer">00:00</div>
+            <span class="mic-caption" id="audio-level-label">Microphone not active</span>
+          </div>
+
+          <div class="waveform-box">
+            <canvas id="waveform-canvas" width="900" height="150" role="img" aria-label="Live audio waveform"></canvas>
+            <div id="waveform-placeholder" class="waveform-placeholder">Your live waveform will appear here</div>
+          </div>
+
+          <div class="record-controls">
+            <button type="button" id="start-button" class="btn btn-red" disabled>● &nbsp; Start Recording</button>
+            <button type="button" id="pause-button" class="btn btn-outline" disabled>Ⅱ &nbsp; Pause</button>
+            <button type="button" id="stop-button" class="btn btn-outline stop-button" disabled>■ &nbsp; Stop Recording</button>
+          </div>
+        </div>
+
+        <button type="button" id="transcribe-button" class="btn btn-transcribe" disabled>✦ &nbsp; Transcribe Audio</button>
+        <div id="recorder-error" class="error-message" role="alert" hidden></div>
+      </section>
+
+      <!-- RIGHT: TRANSCRIPT RESULTS -->
+      <section class="yellow-panel results-panel" aria-labelledby="transcript-heading">
+        <div class="panel-heading">
+          <h2 id="transcript-heading">TRANSCRIPT RESULTS</h2>
+          <span class="status-pill pale-pill" id="transcript-status">WAITING FOR AUDIO</span>
+        </div>
+
+        <div class="transcript-empty" id="transcript-empty">
+          <div class="empty-icon" aria-hidden="true">▤</div>
+          <h3>NO TRANSCRIPT GENERATED YET</h3>
+          <p>Upload an audio file or record from your microphone, then click Transcribe Audio to see your text here.</p>
+        </div>
+
+        <div class="transcript-content" id="transcript-content" hidden>
+          <div class="transcript-meta">
+            <span id="transcript-word-count">0 words</span>
+            <span id="transcript-duration">00:00</span>
+          </div>
+          <div class="transcript-editor" id="transcript-editor" contenteditable="true" role="textbox" aria-label="Editable transcript" aria-multiline="true"></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-outline" id="copy-transcript-button" disabled>▣ &nbsp; Copy Text</button>
+          <button type="button" class="btn btn-outline" id="download-transcript-button" disabled>⇩ &nbsp; Download Transcript</button>
+          <button type="button" class="btn btn-clear" id="clear-button">↻ &nbsp; Clear</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

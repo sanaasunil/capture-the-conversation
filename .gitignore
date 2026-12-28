@@ -1,0 +1,47 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Whisper model downloads and caches
+.cache/
+huggingface_cache/
+models/
+*.bin
+
+# Personal audio recordings
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+
+# Generated transcripts
+transcript.txt
+timestamped_transcript.txt
+
+# Temporary files
+*.tmp
+temp/
+tmp/
+
+# Build and packaging output
+build/
+dist/
+
+# Local secrets
+.streamlit/secrets.toml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# VS Code local settings
+.vscode/

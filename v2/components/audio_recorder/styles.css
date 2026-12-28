@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+
+:host { display: block; color: #111111; }
+* { box-sizing: border-box; }
+
+.stt-app {
+  --yellow: #FACC15;
+  --yellow-bright: #FDE047;
+  --cream: #FFFBEB;
+  --red: #de1d2a;
+  --blue: #0284C7;
+  --ink: #111111;
+  --teal: #0F766E;
+  width: 100%;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image: radial-gradient(#e7d9a7 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+  font-family: 'Comic Neue', 'Trebuchet MS', sans-serif;
+  padding-bottom: 28px;
+}
+
+.topbar {
+  min-height: 48px;
+  background: var(--yellow);
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 22px;
+  gap: 18px;
+}
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.brand-icon {
+  width: 23px; height: 23px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--ink); border-radius: 5px; background: var(--red); color: #fff; font-size: 13px;
+}
+.brand-name { font-family: 'Bangers', Impact, sans-serif; font-size: 19px; letter-spacing: .7px; white-space: nowrap; }
+.topnav { display: flex; align-items: center; gap: 22px; font-size: 11px; font-weight: 700; }
+.nav-item { padding: 8px 2px; opacity: .78; }
+.nav-item.active { opacity: 1; border-bottom: 2px solid var(--red); }
+
+ .workspace {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 30px clamp(20px, 3vw, 52px) 44px;
+    box-sizing: border-box;
+} 
+.page-intro { margin: 4px 0 18px; }
+.page-intro h1 { font-family: 'Bangers', Impact, sans-serif; font-size: 28px; letter-spacing: .6px; line-height: 1; margin: 0 0 6px; }
+.page-intro p { font-size: 12px; margin: 0; color: #555; }
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(380px, 0.95fr) minmax(480px, 1.15fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+ .yellow-panel {
+    background: var(--yellow-bright);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 3px 4px 0 rgba(17,17,17,.16);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+}
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+.panel-heading h2 { font-family: 'Bangers', Impact, sans-serif; font-size: 17px; letter-spacing: .45px; line-height: 1; margin: 0; }
+.status-pill { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ink); border-radius: 20px; background: #CCFBF1; color: #115E59; padding: 4px 8px; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.pale-pill { background: #fff; color: #555; }
+
+.input-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 9px; padding: 3px; border: 1px solid var(--ink); background: #fff; border-radius: 8px; }
+.input-tab { min-height: 30px; border: 1px solid transparent; border-radius: 6px; background: #fff; color: var(--ink); font-family: 'Comic Neue', sans-serif; font-size: 11px; font-weight: 700; cursor: default; }
+.input-tab.selected { background: #7DD3FC; border-color: var(--ink); }
+.input-tab:disabled { opacity: 1; color: #555; }
+
+.recording-card { background: #fff; border: 1.5px solid var(--ink); border-radius: 9px; padding: 12px; flex: 1; }
+.ready-row { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+.ready-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 30px; height: 30px; border-radius: 7px; background: #FEF08A; border: 1px solid #e6cb44; }
+.ready-row strong { display: block; font-size: 13px; }
+.ready-row p { margin: 2px 0 0; color: #666; font-size: 10px; }
+
+.consent-box { border: 1px solid #b8a044; background: #fff9df; border-radius: 7px; padding: 9px; margin-bottom: 12px; }
+.consent-heading { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: .25px; }
+.consent-box > p { margin: 5px 0 7px; font-size: 11px; }
+.consent-choice { display: flex; align-items: flex-start; gap: 7px; font-size: 10px; line-height: 1.35; cursor: pointer; }
+.consent-choice input { accent-color: var(--red); margin: 1px 0 0; flex: 0 0 auto; }
+.consent-box small { display: block; color: #6b5a24; font-size: 9px; margin: 6px 0 0 19px; }
+
+.timer-block { text-align: center; padding: 5px 0 8px; }
+.live-label { display: inline-flex; align-items: center; gap: 5px; color: #666; font-size: 9px; font-weight: 700; letter-spacing: .5px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: #9ca3af; }
+.timer { font-family: 'Bangers', Impact, sans-serif; font-size: 38px; line-height: 1; letter-spacing: 1px; color: var(--red); margin: 5px 0 2px; font-variant-numeric: tabular-nums; }
+.mic-caption { color: #777; font-size: 9px; }
+.waveform-box { height: 74px; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid #cfcfcf; border-radius: 7px; background: #fff; overflow: hidden; }
+#waveform-canvas { width: 100%; height: 74px; display: block; }
+.waveform-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; color: #9a8d67; font-size: 10px; pointer-events: none; }
+
+.record-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.btn { min-height: 31px; padding: 7px 10px; border: 1.3px solid var(--ink); border-radius: 6px; font-family: 'Comic Neue', sans-serif; font-size: 10px; font-weight: 700; cursor: pointer; box-shadow: 1px 2px 0 rgba(17,17,17,.14); transition: transform .12s ease, filter .12s ease; }
+.btn:hover:not(:disabled) { filter: brightness(.96); transform: translateY(-1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.btn-red { background: var(--red); color: white; grid-column: 1 / -1; }
+.btn-outline { background: #fff; color: var(--ink); }
+.stop-button { color: var(--red); }
+.btn-transcribe { margin-top: 10px; background: #fff; color: #444; border-color: #444; width: 100%; }
+.btn-clear { background: transparent; border-color: transparent; box-shadow: none; }
+
+.results-panel { min-height: 410px; }
+.transcript-empty { background: #fff; border: 1.5px dashed #b9a85d; border-radius: 8px; min-height: 300px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 22px; }
+.empty-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FEF08A; border: 1px solid #e2c84c; font-size: 18px; margin-bottom: 12px; }
+.transcript-empty h3 { font-family: 'Bangers', Impact, sans-serif; font-size: 15px; letter-spacing: .35px; margin: 0 0 7px; }
+.transcript-empty p { max-width: 270px; color: #777; font-size: 11px; line-height: 1.5; margin: 0; }
+.transcript-content { background: #fff; border: 1px solid var(--ink); border-radius: 8px; padding: 10px; min-height: 300px; flex: 1; }
+.transcript-meta { display: flex; justify-content: space-between; color: #666; font-size: 10px; border-bottom: 1px solid #ddd; padding-bottom: 7px; margin-bottom: 8px; }
+.transcript-editor { min-height: 245px; outline: none; font-size: 12px; line-height: 1.65; white-space: pre-wrap; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center; }
+.error-message { margin-top: 9px; border: 1px solid #b91c1c; background: #fee2e2; color: #991b1b; border-radius: 6px; padding: 8px; font-size: 11px; }
+
+@media (max-width: 720px) {
+  .topbar { padding: 8px 12px; }
+  .topnav { gap: 11px; font-size: 10px; }
+  .workspace { padding: 18px 12px 0; }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .results-panel { min-height: 330px; }
+  .transcript-empty, .transcript-content { min-height: 230px; }
+  .transcript-editor { min-height: 175px; }
+}
+
+@media (max-width: 420px) {
+  .brand-name { font-size: 16px; }
+  .topnav { gap: 7px; }
+  .nav-item { font-size: 9px; }
+  .panel-heading h2 { font-size: 15px; }
+  .result-actions .btn { flex: 1 1 auto; }
+}
+/* ===== ENLARGED DESKTOP INTERFACE ===== */
+
+/* Main page heading */
+.page-intro h1 {
+    font-size: 38px;
+}
+
+.page-intro p {
+    font-size: 15px;
+}
+
+/* Yellow panel headings */
+.panel-heading h2 {
+    font-size: 23px;
+}
+
+/* Recording timer */
+.timer {
+    font-size: 52px;
+}
+
+/* Audio waveform */
+.waveform-box {
+    height: 110px;
+}
+
+#waveform-canvas {
+    height: 110px;
+}
+
+/* Transcript panel */
+.transcript-empty,
+.transcript-content {
+    min-height: 450px;
+}
+
+.transcript-editor {
+    min-height: 350px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* More comfortable mobile layout */
+@media (max-width: 900px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transcript-empty,
+    .transcript-content {
+        min-height: 320px;
+    }
+}
+/* =====================================
+   TRANSCRIPT PANEL FIXES
+===================================== */
+
+/* Make hidden elements genuinely disappear */
+[hidden] {
+    display: none !important;
+}
+
+/* Keep transcript results contained inside the yellow panel */
+.results-panel {
+    min-height: 650px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Keep the white transcript container within its panel */
+.transcript-content {
+    background: #ffffff;
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    padding: 12px;
+
+    min-height: 0;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Make the transcript independently scrollable */
+.transcript-editor {
+    flex: 1;
+    min-height: 0;
+    max-height: 420px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 8px;
+    padding-right: 14px;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    scrollbar-width: thin;
+    scrollbar-color: #d5a900 #fff9e6;
+}
+
+/* Custom scrollbar for Chrome and Edge */
+.transcript-editor::-webkit-scrollbar {
+    width: 9px;
+}
+
+.transcript-editor::-webkit-scrollbar-track {
+    background: #fff9e6;
+    border-radius: 10px;
+}
+
+.transcript-editor::-webkit-scrollbar-thumb {
+    background: #d5a900;
+    border-radius: 10px;
+}
+
+/* Keep the action buttons inside the yellow panel */
+.result-actions {
+    flex-shrink: 0;
+    margin-top: 12px;
+}
