@@ -1,4 +1,4 @@
-
+import sys
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -11,8 +11,23 @@ from faster_whisper import WhisperModel
 def load_whisper_model() -> WhisperModel:
     print("Loading Whisper Base English model...")
 
+    # Locate the bundled model
+    if getattr(sys, "_MEIPASS", None):
+        model_path = Path(sys._MEIPASS) / "models" / "base.en"
+    else:
+        model_path = (
+            Path(__file__).resolve().parents[2]
+            / "models"
+            / "base.en"
+        )
+
+    if not model_path.exists():
+        raise FileNotFoundError(
+            f"Whisper model not found: {model_path}"
+        )
+
     model = WhisperModel(
-        "base.en",
+        str(model_path),
         device="cpu",
         compute_type="int8",
         cpu_threads=2
@@ -50,15 +65,12 @@ def transcribe_audio(audio_path: str | Path) -> dict[str, Any]:
         word_timestamps=True
     )
 
-    # Faster-Whisper generates segments lazily.
-    # Convert them into a list so we can process them.
     segments = list(segments)
 
     transcript_segments = []
     complete_text = []
 
     for segment in segments:
-
         segment_words = []
 
         if segment.words:

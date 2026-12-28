@@ -45,3 +45,5 @@ Thumbs.db
 
 # VS Code local settings
 .vscode/
+# Generated Windows installer
+installer/
