@@ -21,7 +21,11 @@ The goal is to provide a practical transcription tool that runs on a personal Wi
 
 **Application screenshots**
 
-Screenshots will be added to the `media/screenshots/` directory:
+![Main application interface](MEDIA/screenshots/main-interface.png)
+
+![Audio recording](MEDIA/screenshots/audio-recording.png)
+
+![Transcript results](MEDIA/screenshots/transcript-results.png)
 
 - Main application interface.
 - Microphone recording with participant consent confirmation.
@@ -177,7 +181,7 @@ Capture-the-Conversation/
 
 **Source code:** [GitHub repository](https://github.com/sanaasunil/capture-the-conversation).
 
-## Proof it works (keep reviewer-only proof video out of this repo)
+## Proof it works 
 
 The packaged and installed application has been tested on the development Windows machine.
 
