@@ -27,18 +27,6 @@ The goal is to provide a practical transcription tool that runs on a personal Wi
 
 ![Transcript results](MEDIA/screenshots/transcript-results.png)
 
-- Main application interface.
-- Microphone recording with participant consent confirmation.
-- Audio upload and playback.
-- Generated transcript with timestamps.
-- Transcript editing, copying and downloading.
-
-**Demonstration video:** To be added before submission.
-
-The demonstration will show the complete workflow, from recording or uploading audio to generating and exporting a transcript.
-
-*Reviewer-only proof videos will be shared separately through the challenge submission channel and will not be uploaded to this public repository.*
-
 ## How it works (diagram)
 
 The application uses a browser-based frontend connected to a locally running Python backend. Speech recognition is performed locally using the bundled Whisper model.
@@ -196,10 +184,6 @@ The following workflows were verified:
 - Copy Text and Download Transcript.
 - Clear and reset functionality.
 
-Public screenshots and a demonstration video will be added to this repository before submission.
-
-Reviewer-only proof videos will be kept separate and shared through the challenge submission channel where required.
-
 **Privacy and consent:** Participants should be informed and provide consent before their conversations are recorded. Audio transcription is performed locally using the bundled model; the application does not rely on an external transcription API.
 
 ## What we learned
@@ -244,5 +228,3 @@ One of the main lessons was that building an AI-powered application involves muc
 ## Project status
 
 The core application has been implemented, packaged and tested on the development Windows machine. The source code is published in this repository.
-
-Final submission preparation includes publishing the Windows installer as a GitHub Release and adding public screenshots and demonstration material.s
