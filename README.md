@@ -27,6 +27,10 @@ The goal is to provide a practical transcription tool that runs on a personal Wi
 
 ![Transcript results](MEDIA/screenshots/transcript-results.png)
 
+### Demo video
+
+[Watch the full demo on YouTube](https://youtu.be/NNFxjPZM5rw)
+
 ## How it works (diagram)
 
 The application uses a browser-based frontend connected to a locally running Python backend. Speech recognition is performed locally using the bundled Whisper model.
